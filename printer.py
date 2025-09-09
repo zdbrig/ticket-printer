@@ -21,14 +21,14 @@ with open('tickets.csv', 'r') as csvfile:
     for row in reader:
         tickets.append(row)
 
-print("PDF Generation for 100 pages")
+print("PDF Generation for all pages")
 start_time = time.time()
 
 c = canvas.Canvas("tickets.pdf", pagesize=A4)
 ticket_index = 0
-max_tickets = 10000  # 100 pages * 8 tickets per page
+# Removed max_tickets limit
 
-while ticket_index < len(tickets) and ticket_index < max_tickets:
+while ticket_index < len(tickets):
     if ticket_index > 0 and ticket_index % 8 == 0:
         c.showPage()
     
@@ -56,6 +56,6 @@ while ticket_index < len(tickets) and ticket_index < max_tickets:
     ticket_index += 1
 
 c.save()
-print("Generated tickets.pdf (100 pages)")
+print(f"Generated tickets.pdf ({ticket_index // 8 + (1 if ticket_index % 8 != 0 else 0)} pages)")
 end_time = time.time()
-print(f"PDF Generation for 100 pages: {end_time - start_time:.3f}s")
+print(f"PDF Generation for all pages: {end_time - start_time:.3f}s")
